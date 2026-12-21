@@ -3,424 +3,336 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DataYojak — Mirror Salesforce and SQL Server, measured and trusted</title>
-<meta name="claude:search" content="DataYojak is an enterprise data integration platform that mirrors data both ways between Salesforce and Microsoft SQL Server, with live monitoring, reconciliation and AI insight. This is a product marketing landing page with a product-console hero mockup, how-it-works steps, capabilities, use cases, a legacy-tool comparison, security, pricing tiers and an FAQ. It reads as a polished, established data-infrastructure SaaS site.">
+<title>DataYojak — Modern Salesforce ↔ SQL Server Data Integration</title>
+<meta name="claude:search" content="DataYojak is an enterprise data integration platform that syncs data bidirectionally between Salesforce and Microsoft SQL Server, with monitoring, reconciliation and AI features. This is a product marketing landing page with a hero, capabilities, a comparison with legacy tools, security and deployment details, an FAQ and a book-a-demo call to action. It looks like a polished, established B2B SaaS site.">
 <meta name="description" content="DataYojak keeps Salesforce and SQL Server in sync both directions — with the monitoring, reconciliation and AI insight that legacy replication tools never had.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232353ff'/%3E%3Ccircle cx='11' cy='11' r='3' fill='white'/%3E%3Ccircle cx='21' cy='21' r='3' fill='%2381f5c6'/%3E%3Cpath d='M11 11C19 11 13 21 21 21' stroke='white' stroke-width='1.7' fill='none' opacity='.85'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f54d6'/%3E%3Ccircle cx='11' cy='11' r='3' fill='white'/%3E%3Ccircle cx='21' cy='21' r='3' fill='%238fd6e2'/%3E%3Cpath d='M11 11C19 11 13 21 21 21' stroke='white' stroke-width='1.7' fill='none' opacity='.85'/%3E%3C/svg%3E">
 <!-- Social sharing -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://datayojak.com/">
-<meta property="og:title" content="DataYojak — Mirror Salesforce and SQL Server, measured and trusted">
+<meta property="og:title" content="DataYojak — Modern Salesforce ↔ SQL Server Data Integration">
 <meta property="og:description" content="Two-way sync between Salesforce and SQL Server, with the monitoring, reconciliation and AI insight legacy tools never had.">
 <meta property="og:image" content="https://datayojak.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="DataYojak — Mirror Salesforce and SQL Server">
+<meta name="twitter:title" content="DataYojak — Salesforce ⇄ SQL Server">
 <meta name="twitter:description" content="Two-way sync between Salesforce and SQL Server, measured and trusted.">
 <meta name="twitter:image" content="https://datayojak.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;450;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#0d1117; --ink-2:#141a24; --ink-3:#1b2330; --ink-line:rgba(255,255,255,.09);
-    --paper:#f7f6f3; --paper-2:#efede7; --line:#e4e1d9; --line-strong:#d4d0c6;
-    --text:#23262d; --text-2:#5b6271; --text-inv:#e9ebf1; --text-inv-2:#98a1b3;
-    --cobalt:#2353ff; --cobalt-ink:#1a3fd0; --cobalt-soft:#edf1ff;
-    --green:#16b981; --green-soft:#e2f7ee; --amber:#d8902b;
-    --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
-    --sans:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-    --disp:'Space Grotesk',var(--sans);
-    --mx:1200px;
+    --navy:#0a1226; --navy-2:#0e1a38; --ink:#0f1b33; --body:#394b6b; --muted:#6b7a99;
+    --line:#e3e8f2; --bg:#ffffff; --bg-soft:#f6f8fc; --bg-softer:#eef2fa;
+    --brand:#1f54d6; --brand-2:#0ea5b7; --brand-ink:#163a9e;
+    --accent:#06b6d4; --ok:#0f9d6a; --warn:#d97706;
+    --radius:14px; --shadow:0 1px 2px rgba(16,30,60,.06),0 12px 32px rgba(16,30,60,.08);
+    --maxw:1160px;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-  body{margin:0;font-family:var(--sans);background:var(--paper);color:var(--text);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
-  h1,h2,h3{font-family:var(--disp);color:var(--ink);margin:0;line-height:1.08;letter-spacing:-.02em;font-weight:600}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--body);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4{color:var(--ink);line-height:1.15;margin:0;letter-spacing:-.02em}
+  a{color:var(--brand);text-decoration:none}
   p{margin:0}
-  a{color:inherit;text-decoration:none}
-  .shell{max-width:var(--mx);margin:0 auto;padding:0 28px}
-  .kicker{font-family:var(--mono);font-size:.76rem;color:var(--cobalt);letter-spacing:.01em;margin-bottom:18px}
-  .kicker .slash{color:var(--text-2);opacity:.6}
-  .btn{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--sans);font-weight:550;font-size:.96rem;padding:.78rem 1.3rem;border-radius:8px;border:1.5px solid transparent;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
-  .btn-primary{background:var(--cobalt);color:#fff}
-  .btn-primary:hover{background:var(--cobalt-ink)}
-  .btn-outline{background:transparent;color:var(--ink);border-color:var(--line-strong)}
-  .btn-outline:hover{border-color:var(--ink);}
-  .btn-oninv{background:#fff;color:var(--ink)}
-  .btn-oninv:hover{background:var(--paper-2)}
-  .btn-ghostinv{background:transparent;color:var(--text-inv);border-color:var(--ink-line)}
-  .btn-ghostinv:hover{border-color:rgba(255,255,255,.4)}
-  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;font-size:.98rem;padding:.8rem 1.4rem;border-radius:10px;border:1px solid transparent;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background .15s}
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(31,84,214,.28)}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(31,84,214,.36)}
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.25)}
+  .btn-ghost:hover{background:rgba(255,255,255,.08)}
+  .btn-light{background:#fff;color:var(--brand-ink);border-color:var(--line)}
+  .btn-light:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-  .nav{position:sticky;top:0;z-index:60;background:rgba(247,246,243,.85);backdrop-filter:saturate(160%) blur(10px);border-bottom:1px solid var(--line)}
-  .nav-row{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .wordmark{display:flex;align-items:center;gap:.55rem;font-family:var(--disp);font-weight:600;font-size:1.2rem;letter-spacing:-.03em;color:var(--ink)}
-  .nav-mid{display:flex;gap:30px}
-  .nav-mid a{font-size:.94rem;color:var(--text-2);font-weight:450}
-  .nav-mid a:hover{color:var(--ink)}
-  .nav-end{display:flex;align-items:center;gap:14px}
-  .nav-end .signin{font-size:.94rem;color:var(--text-2);font-weight:450}
-  .nav-end .signin:hover{color:var(--ink)}
-  .burger{display:none;background:none;border:0;cursor:pointer;padding:6px}
-  @media(max-width:900px){
-    .nav-mid{display:none}
-    .nav-mid.show{display:flex;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:18px;background:var(--paper);padding:22px 28px;border-bottom:1px solid var(--line)}
-    .nav-end .signin{display:none}
-    .burger{display:block}
+  .nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .brand{display:flex;align-items:center;gap:.6rem;font-weight:800;color:var(--ink);font-size:1.18rem;letter-spacing:-.03em}
+  .brand svg{display:block}
+  .nav-links{display:flex;align-items:center;gap:2rem}
+  .nav-links a{color:var(--body);font-weight:500;font-size:.95rem}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-cta{display:flex;align-items:center;gap:1rem}
+  .nav-toggle{display:none;background:none;border:0;cursor:pointer;padding:8px}
+  @media(max-width:860px){
+    .nav-links{display:none}
+    .nav-links.open{display:flex;position:absolute;top:66px;left:0;right:0;flex-direction:column;background:#fff;padding:18px 24px;gap:1.1rem;border-bottom:1px solid var(--line)}
+    .nav-cta .btn-text{display:none}
+    .nav-toggle{display:block}
   }
 </style>
 <header class="nav">
-  <div class="shell nav-row">
-    <a href="#top" class="wordmark" aria-label="DataYojak">
-      <svg width="27" height="27" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#2353ff"/><circle cx="11" cy="11" r="3" fill="#fff"/><circle cx="21" cy="21" r="3" fill="#81f5c6"/><path d="M11 11C19 11 13 21 21 21" stroke="#fff" stroke-width="1.7" fill="none" opacity=".85"/></svg>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="DataYojak home">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#1f54d6"/>
+        <circle cx="11" cy="11" r="3.2" fill="#fff"/>
+        <circle cx="21" cy="21" r="3.2" fill="#8fd6e2"/>
+        <path d="M11 11 C 20 11, 12 21, 21 21" stroke="#fff" stroke-width="1.8" fill="none" opacity=".85"/>
+      </svg>
       DataYojak
     </a>
-    <nav class="nav-mid" id="navmid">
-      <a href="#how">How it works</a>
+    <nav class="nav-links" id="navlinks">
       <a href="#platform">Platform</a>
-      <a href="#usecases">Use cases</a>
-      <a href="#compare">vs. legacy</a>
-      <a href="#pricing">Pricing</a>
+      <a href="#measure">Measure &amp; Track</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#compare">Why DataYojak</a>
+      <a href="#security">Security</a>
     </nav>
-    <div class="nav-end">
-      <a href="mailto:arjun@datayojak.com?subject=DataYojak" class="signin">Contact</a>
-      <a href="mailto:arjun@datayojak.com?subject=DataYojak%20demo%20request" class="btn btn-primary">Book a demo</a>
-      <button class="burger" id="burger" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="#0d1117" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <div class="nav-cta">
+      <a class="btn-text" href="#faq" style="color:var(--body);font-weight:500;font-size:.95rem">FAQ</a>
+      <a class="btn btn-primary" href="mailto:arjun@datayojak.com?subject=DataYojak%20demo%20request">Book a demo</a>
+      <button class="nav-toggle" id="navtoggle" aria-label="Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" stroke="#0f1b33" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
   </div>
 </header>
 
 <a id="top"></a>
 <style>
-  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-  .hero::before{content:"";position:absolute;inset:0;background:
-    radial-gradient(640px 320px at 88% -8%, rgba(35,83,255,.10), transparent 70%),
-    radial-gradient(520px 300px at 8% 110%, rgba(22,185,129,.07), transparent 70%);
-    pointer-events:none}
-  .hero-grid{position:relative;display:grid;grid-template-columns:1.02fr 1.1fr;gap:56px;align-items:center;padding:84px 0 88px}
-  .hero h1{font-size:clamp(2.35rem,4.6vw,3.5rem);font-weight:600;letter-spacing:-.025em}
-  .hero .sub{margin-top:22px;font-size:1.16rem;color:var(--text-2);max-width:34ch}
-  .hero .acts{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
-  .hero .meta{margin-top:22px;font-family:var(--mono);font-size:.8rem;color:var(--text-2)}
-  .hero .meta b{color:var(--ink);font-weight:500}
-  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:40px;padding:56px 0 64px}}
-
-  /* product console mockup */
-  .console{background:var(--ink);border:1px solid #232c3a;border-radius:14px;box-shadow:0 36px 90px -30px rgba(13,17,23,.55),0 2px 0 rgba(255,255,255,.03) inset;overflow:hidden}
-  .console-bar{display:flex;align-items:center;gap:10px;padding:12px 15px;border-bottom:1px solid var(--ink-line);background:#10151e}
-  .console-bar .dots{display:flex;gap:6px}
-  .console-bar .dots i{width:10px;height:10px;border-radius:50%;display:block}
-  .console-bar .title{font-family:var(--mono);font-size:.76rem;color:var(--text-inv-2);margin-left:6px}
-  .console-bar .live{margin-left:auto;font-family:var(--mono);font-size:.72rem;color:var(--green);display:flex;align-items:center;gap:6px}
-  .console-bar .live .pulse{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(22,185,129,.5);animation:pulse 2.4s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(22,185,129,.5)}70%{box-shadow:0 0 0 7px rgba(22,185,129,0)}100%{box-shadow:0 0 0 0 rgba(22,185,129,0)}}
-  .console-stats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--ink-line)}
-  .console-stats div{padding:13px 16px;border-right:1px solid var(--ink-line)}
-  .console-stats div:last-child{border-right:0}
-  .console-stats .n{font-family:var(--disp);font-size:1.3rem;color:#fff;font-weight:500;letter-spacing:-.01em}
-  .console-stats .n.ok{color:var(--green)}
-  .console-stats .l{font-family:var(--mono);font-size:.68rem;color:var(--text-inv-2);margin-top:2px}
-  .tbl{width:100%;border-collapse:collapse;font-size:.82rem}
-  .tbl th{font-family:var(--mono);font-weight:400;font-size:.68rem;color:var(--text-inv-2);text-align:left;padding:11px 16px;border-bottom:1px solid var(--ink-line)}
-  .tbl td{padding:11px 16px;border-bottom:1px solid rgba(255,255,255,.05);color:var(--text-inv);vertical-align:middle}
-  .tbl tr:last-child td{border-bottom:0}
-  .tbl .obj{font-family:var(--mono);color:#fff}
-  .tbl .arrow{color:var(--cobalt);font-weight:600}
-  .tbl .num{font-family:var(--mono);color:var(--text-inv-2)}
-  .tbl .st{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:.72rem}
-  .tbl .st .d{width:7px;height:7px;border-radius:50%}
-  .st.healthy{color:var(--green)} .st.healthy .d{background:var(--green)}
-  .st.syncing{color:var(--amber)} .st.syncing .d{background:var(--amber)}
-  @media(max-width:460px){.tbl .hide-s{display:none}}
+  .hero{position:relative;background:radial-gradient(1200px 600px at 75% -10%,#13245a 0%,transparent 60%),linear-gradient(180deg,#0a1226 0%,#0e1a38 100%);color:#fff;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(900px 500px at 70% 10%,#000,transparent 75%);pointer-events:none}
+  .hero-in{position:relative;z-index:2;padding:92px 0 96px;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  .hero h1{color:#fff;font-size:3.1rem;font-weight:800;margin:18px 0 0}
+  .hero h1 .hl{background:linear-gradient(90deg,#8fd6e2,#6ea8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{color:#c3cde0;font-size:1.2rem;margin:20px 0 0;max-width:36ch}
+  .hero .eyebrow{color:#8fd6e2}
+  .hero-cta{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+  .hero-sub{margin-top:18px;color:#93a1be;font-size:.92rem}
+  .hero-sub a{color:#bcd3ff}
+  .flowviz{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:22px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+  .flowrow{display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .node{flex:1;background:#0c1733;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px;text-align:center}
+  .node .t{color:#fff;font-weight:700;font-size:.98rem}
+  .node .s{color:#8ea2c6;font-size:.78rem;margin-top:3px}
+  .pipe{color:#5bd0e0;font-weight:700;font-size:.72rem;letter-spacing:.08em;text-align:center}
+  .pipe svg{display:block;margin:0 auto}
+  .statline{display:flex;gap:10px;margin-top:16px}
+  .statline .cell{flex:1;background:#0c1733;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px 12px}
+  .statline .cell b{display:block;color:#fff;font-size:1.05rem}
+  .statline .cell span{color:#8ea2c6;font-size:.72rem}
+  @media(max-width:860px){.hero-in{grid-template-columns:1fr;padding:64px 0 72px}.hero h1{font-size:2.3rem}}
 </style>
 <section class="hero">
-  <div class="shell hero-grid">
+  <div class="wrap hero-in">
     <div>
-      <div class="kicker">datayojak <span class="slash">/</span> salesforce ⇄ sql server</div>
-      <h1>Your Salesforce data, mirrored into SQL Server and proven correct.</h1>
-      <p class="sub">DataYojak keeps both systems in sync in both directions — and shows your team every row, every sync and every API call as it happens.</p>
-      <div class="acts">
-        <a href="mailto:arjun@datayojak.com?subject=DataYojak%20demo%20request" class="btn btn-primary">Book a demo</a>
-        <a href="#how" class="btn btn-outline">See how it works</a>
+      <span class="eyebrow">Salesforce ⇄ SQL Server · 2026 platform</span>
+      <h1>The modern way to move, <span class="hl">measure</span> and trust your Salesforce data in SQL Server.</h1>
+      <p class="lead">DataYojak keeps Salesforce and Microsoft SQL Server in sync — both directions — and gives your team full visibility into every row, every sync and every API call.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="mailto:arjun@datayojak.com?subject=DataYojak%20demo%20request">Book a demo</a>
+        <a class="btn btn-ghost" href="#capabilities">Explore the platform</a>
       </div>
-      <p class="meta">Runs in your cloud or self-hosted · Talk to us at <b>arjun@datayojak.com</b></p>
+      <p class="hero-sub">Talk to our team at <a href="mailto:arjun@datayojak.com">arjun@datayojak.com</a> · Runs in your cloud or fully self-hosted.</p>
     </div>
-    <div class="console" role="img" aria-label="DataYojak sync console showing Salesforce objects mirroring to SQL Server tables with live health status">
-      <div class="console-bar">
-        <span class="dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></span>
-        <span class="title">datayojak · sync console</span>
-        <span class="live"><span class="pulse"></span>live</span>
+    <div class="flowviz" aria-hidden="true">
+      <div class="flowrow">
+        <div class="node"><div class="t">Salesforce</div><div class="s">Objects · SOQL · Bulk API 2.0</div></div>
+        <div class="pipe">
+          <svg width="40" height="22" viewBox="0 0 40 22" stroke="#5bd0e0" stroke-width="2" fill="none"><path d="M2 7h30l-5-4m5 4-5 4"/><path d="M38 15H8l5 4m-5-4 5-4"/></svg>
+          SYNC
+        </div>
+        <div class="node"><div class="t">SQL Server</div><div class="s">Tables · T-SQL · CLR</div></div>
       </div>
-      <div class="console-stats">
-        <div><div class="n ok">100%</div><div class="l">parity</div></div>
-        <div><div class="n">42%</div><div class="l">api budget used</div></div>
-        <div><div class="n ok">0</div><div class="l">dead-letter rows</div></div>
-      </div>
-      <table class="tbl">
-        <thead><tr><th>object → table</th><th>dir</th><th class="hide-s">rows</th><th class="hide-s">last sync</th><th>status</th></tr></thead>
-        <tbody>
-          <tr><td class="obj">Account → dbo.Account</td><td class="arrow">⇄</td><td class="num hide-s">1,284,502</td><td class="num hide-s">12s ago</td><td><span class="st healthy"><span class="d"></span>healthy</span></td></tr>
-          <tr><td class="obj">Contact → dbo.Contact</td><td class="arrow">⇄</td><td class="num hide-s">3,902,118</td><td class="num hide-s">12s ago</td><td><span class="st healthy"><span class="d"></span>healthy</span></td></tr>
-          <tr><td class="obj">Opportunity → dbo.Opp</td><td class="arrow">→</td><td class="num hide-s">442,061</td><td class="num hide-s">1m ago</td><td><span class="st healthy"><span class="d"></span>healthy</span></td></tr>
-          <tr><td class="obj">Case → dbo.Case</td><td class="arrow">←</td><td class="num hide-s">88,730</td><td class="num hide-s">now</td><td><span class="st syncing"><span class="d"></span>syncing</span></td></tr>
-          <tr><td class="obj">Lead → dbo.Lead</td><td class="arrow">⇄</td><td class="num hide-s">719,004</td><td class="num hide-s">5m ago</td><td><span class="st healthy"><span class="d"></span>healthy</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<style>
-  .strip{border-bottom:1px solid var(--line);background:var(--paper-2)}
-  .strip-row{display:flex;align-items:center;gap:26px;padding:20px 0;flex-wrap:wrap}
-  .strip .lab{font-family:var(--mono);font-size:.74rem;color:var(--text-2)}
-  .strip .items{display:flex;gap:26px;flex-wrap:wrap}
-  .strip .items span{font-size:.9rem;font-weight:500;color:var(--text)}
-</style>
-<section class="strip">
-  <div class="shell strip-row">
-    <span class="lab">// built on the standards data teams trust</span>
-    <div class="items">
-      <span>Salesforce Bulk API 2.0</span>
-      <span>SQL Server 2016–2022</span>
-      <span>JWT OAuth 2.0</span>
-      <span>CLR, no xp_cmdshell</span>
-      <span>Self-hosted or cloud</span>
-    </div>
-  </div>
-</section>
-
-<style>
-  .band{padding:88px 0;border-bottom:1px solid var(--line)}
-  .intro{max-width:600px;margin-bottom:46px}
-  .intro h2{font-size:clamp(1.7rem,3vw,2.3rem)}
-  .intro p{margin-top:14px;color:var(--text-2);font-size:1.08rem}
-
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
-  .step{padding:30px 28px;border-right:1px solid var(--line);position:relative}
-  .step:last-child{border-right:0}
-  .step .idx{font-family:var(--mono);font-size:.78rem;color:var(--cobalt);margin-bottom:16px}
-  .step h3{font-size:1.18rem;margin-bottom:9px}
-  .step p{color:var(--text-2);font-size:.97rem}
-  .step .wire{height:2px;background:linear-gradient(90deg,var(--cobalt),transparent);width:46px;margin-top:20px;border-radius:2px}
-  @media(max-width:820px){.steps{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid var(--line)}.step:last-child{border-bottom:0}}
-</style>
-<section class="band" id="how">
-  <div class="shell">
-    <div class="intro">
-      <div class="kicker">datayojak <span class="slash">/</span> how it works</div>
-      <h2>From connected to trusted in three steps</h2>
-      <p>No new query language, no brittle scripts. DataYojak slots into the stack your team already runs.</p>
-    </div>
-    <div class="steps">
-      <div class="step">
-        <div class="idx">Step 1</div>
-        <h3>Connect your org</h3>
-        <p>Authenticate to Salesforce with JWT OAuth and point DataYojak at your SQL Server. Pick the objects you care about.</p>
-        <div class="wire"></div>
-      </div>
-      <div class="step">
-        <div class="idx">Step 2</div>
-        <h3>Mirror both ways</h3>
-        <p>Replicate objects into SQL Server and write changes back — incrementally, with delete tracking and Bulk API throughput.</p>
-        <div class="wire"></div>
-      </div>
-      <div class="step">
-        <div class="idx">Step 3</div>
-        <h3>Measure &amp; reconcile</h3>
-        <p>Watch sync health, API budget and parity in real time. Failed rows are captured and replayable — never silently dropped.</p>
-        <div class="wire"></div>
+      <div class="statline">
+        <div class="cell"><b>2-way</b><span>Replicate &amp; write-back</span></div>
+        <div class="cell"><b>Live</b><span>Incremental refresh</span></div>
+        <div class="cell"><b>Tracked</b><span>Every call metered</span></div>
       </div>
     </div>
   </div>
 </section>
 
 <style>
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .feat-card{padding:26px;border:1px solid var(--line);border-radius:12px;background:#fff}
-  .feat-card .ic{width:40px;height:40px;border-radius:9px;background:var(--cobalt-soft);color:var(--cobalt);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
-  .feat-card h3{font-size:1.12rem;margin-bottom:7px}
-  .feat-card p{color:var(--text-2);font-size:.96rem}
-  @media(max-width:820px){.cards{grid-template-columns:1fr}}
+  .trust{background:var(--bg-soft);border-bottom:1px solid var(--line)}
+  .trust-in{padding:30px 0;display:flex;align-items:center;gap:28px;flex-wrap:wrap;justify-content:center}
+  .trust .label{color:var(--muted);font-size:.82rem;font-weight:600;letter-spacing:.04em}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;font-size:.86rem;font-weight:600;color:var(--ink);display:inline-flex;gap:.45rem;align-items:center}
+  .chip svg{color:var(--brand)}
 </style>
-<section class="band" id="platform">
-  <div class="shell">
-    <div class="intro">
-      <div class="kicker">datayojak <span class="slash">/</span> platform</div>
-      <h2>A data layer, not just a copy job</h2>
-      <p>Legacy tools copy rows and stop there. DataYojak moves data both ways, keeps it consistent, and makes it something your analysts and apps can trust.</p>
+<section class="trust">
+  <div class="wrap trust-in">
+    <span class="label">Built on standards enterprise data teams rely on</span>
+    <div class="chips">
+      <span class="chip">Salesforce Bulk API 2.0</span>
+      <span class="chip">SQL Server CLR</span>
+      <span class="chip">JWT OAuth 2.0</span>
+      <span class="chip">Incremental &amp; delete tracking</span>
+      <span class="chip">Self-hosted or cloud</span>
     </div>
-    <div class="cards">
-      <div class="feat-card">
-        <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7h16M4 7l4-4m-4 4 4 4"/><path d="M20 17H4m16 0-4-4m4 4-4 4"/></svg></div>
-        <h3>Two-way sync</h3>
-        <p>Mirror Salesforce objects into SQL Server and write changes back — inserts, updates, upserts and deletes — with full field mapping.</p>
+  </div>
+</section>
+
+<style>
+  .section{padding:92px 0}
+  .section.alt{background:var(--bg-soft)}
+  .head{max-width:720px;margin:0 auto 54px;text-align:center}
+  .head h2{font-size:2.3rem;font-weight:800;margin-top:12px}
+  .head p{color:var(--body);font-size:1.12rem;margin-top:14px}
+  .grid{display:grid;gap:22px}
+  .cols-3{grid-template-columns:repeat(3,1fr)}
+  .cols-2{grid-template-columns:repeat(2,1fr)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+  .card .ic{width:44px;height:44px;border-radius:11px;background:linear-gradient(135deg,#eaf0ff,#e2f7fb);display:flex;align-items:center;justify-content:center;color:var(--brand);margin-bottom:16px}
+  .card h3{font-size:1.16rem;margin-bottom:8px}
+  .card p{font-size:.97rem;color:var(--body)}
+  @media(max-width:860px){.cols-3,.cols-2{grid-template-columns:1fr}.section{padding:64px 0}.head h2{font-size:1.85rem}}
+</style>
+
+<section class="section" id="platform">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">The platform</span>
+      <h2>A complete data layer between Salesforce and SQL Server</h2>
+      <p>Legacy replication tools copy rows and stop there. DataYojak moves data both ways, keeps it consistent, and shows your team exactly what happened — so Salesforce data becomes something your analysts, apps and reports can actually trust.</p>
+    </div>
+    <div class="grid cols-3">
+      <div class="card">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 7l4-4m-4 4 4 4"/><path d="M20 17H4m16 0-4-4m4 4-4 4"/></svg></div>
+        <h3>Bidirectional sync</h3>
+        <p>Mirror Salesforce objects into SQL Server and write changes back — inserts, updates, upserts and deletes — with full control over field and object mapping.</p>
       </div>
-      <div class="feat-card">
-        <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.3"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/></svg></div>
+      <div class="card">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v4m0 10v4M3 12h4m10 0h4"/><circle cx="12" cy="12" r="4"/></svg></div>
         <h3>Incremental &amp; fast</h3>
-        <p>Incremental refresh with delete tracking keeps tables current, while Bulk API 2.0 and PK chunking move millions of rows efficiently.</p>
+        <p>Incremental refresh with delete tracking keeps tables current without full reloads, while Bulk API 2.0 and primary-key chunking move millions of records efficiently.</p>
       </div>
-      <div class="feat-card">
-        <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+      <div class="card">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
         <h3>Live SOQL &amp; T-SQL</h3>
-        <p>Query Salesforce live from SQL Server and work the mirror with the T-SQL your team already knows. No new language.</p>
+        <p>Query Salesforce live from SQL Server and work with the mirror using the T-SQL your team already knows — no new query language to learn.</p>
       </div>
     </div>
   </div>
 </section>
 
 <style>
-  .dark{background:var(--ink);color:var(--text-inv);border-bottom:1px solid #000;padding:88px 0}
-  .dark h2{color:#fff}
-  .dark .intro p{color:var(--text-inv-2)}
-  .dark .kicker{color:#7fa0ff}
-  .dark .kicker .slash{color:var(--text-inv-2)}
-  .mlist{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--ink-line);border:1px solid var(--ink-line);border-radius:12px;overflow:hidden}
-  .mlist .m{background:var(--ink-2);padding:24px}
-  .mlist .m h3{color:#fff;font-size:1.05rem;display:flex;align-items:center;gap:9px;margin-bottom:7px}
-  .mlist .m h3 .d{width:8px;height:8px;border-radius:50%;background:var(--green)}
-  .mlist .m p{color:var(--text-inv-2);font-size:.93rem}
-  @media(max-width:820px){.mlist{grid-template-columns:1fr}}
+  .measure{background:linear-gradient(180deg,#0e1a38,#0a1226);color:#fff}
+  .measure .head h2{color:#fff}
+  .measure .head p{color:#c3cde0}
+  .mcard{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:24px}
+  .mcard h3{color:#fff;font-size:1.1rem;margin-bottom:7px;display:flex;align-items:center;gap:.5rem}
+  .mcard p{color:#aab8d4;font-size:.95rem}
+  .mcard .dot{width:9px;height:9px;border-radius:50%;background:#5bd0e0;box-shadow:0 0 0 4px rgba(91,208,224,.18)}
 </style>
-<section class="dark" id="measure">
-  <div class="shell">
-    <div class="intro">
-      <div class="kicker">datayojak <span class="slash">/</span> measure &amp; track</div>
-      <h2>You can't trust data you can't see</h2>
-      <p>DataYojak instruments the whole pipeline, so you always know what synced, what didn't, and why — before anyone downstream notices.</p>
+<section class="section measure" id="measure">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow" style="color:#8fd6e2">Measure &amp; track</span>
+      <h2>See every sync, every row, every API call</h2>
+      <p>You can't trust data you can't see. DataYojak instruments the whole pipeline, so you always know what synced, what didn't, and why — before anyone downstream notices.</p>
     </div>
-    <div class="mlist">
-      <div class="m"><h3><span class="d"></span>Sync dashboards</h3><p>Live console of sync health, run history and throughput across every object you track.</p></div>
-      <div class="m"><h3><span class="d"></span>API budget monitoring</h3><p>Real-time Salesforce API consumption with usage levels — never hit a limit by surprise.</p></div>
-      <div class="m"><h3><span class="d"></span>Reconciliation &amp; parity</h3><p>Shadow-mode comparison proves Salesforce and SQL Server match, field by field.</p></div>
-      <div class="m"><h3><span class="d"></span>Dead-letter replay</h3><p>Failed rows are captured, surfaced and replayable. Nothing is silently dropped.</p></div>
-      <div class="m"><h3><span class="d"></span>Audit log</h3><p>Every operation recorded for compliance, troubleshooting and change history.</p></div>
-      <div class="m"><h3><span class="d"></span>Duplicate detection</h3><p>Find and flag duplicate records as data flows, keeping the warehouse clean at the source.</p></div>
+    <div class="grid cols-3">
+      <div class="mcard"><h3><span class="dot"></span>Sync dashboards</h3><p>A live console shows sync health, run history and throughput across every object you track.</p></div>
+      <div class="mcard"><h3><span class="dot"></span>API budget monitoring</h3><p>Real-time view of Salesforce API consumption with usage levels and alerts, so you never hit a limit by surprise.</p></div>
+      <div class="mcard"><h3><span class="dot"></span>Reconciliation &amp; parity</h3><p>Shadow-mode comparison produces parity reports that prove Salesforce and SQL Server actually match — field by field.</p></div>
+      <div class="mcard"><h3><span class="dot"></span>Dead-letter visibility</h3><p>Failed rows are captured, surfaced and replayable — nothing is silently dropped.</p></div>
+      <div class="mcard"><h3><span class="dot"></span>Audit log</h3><p>Every operation is recorded for compliance, troubleshooting and change history.</p></div>
+      <div class="mcard"><h3><span class="dot"></span>Duplicate detection</h3><p>Find and flag duplicate records as data flows, keeping your warehouse clean at the source.</p></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="ai">
-  <div class="shell">
-    <div class="intro">
-      <div class="kicker">datayojak <span class="slash">/</span> ai insight</div>
+<section class="section" id="ai">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">AI-native</span>
       <h2>Intelligence built into the pipeline</h2>
-      <p>DataYojak doesn't just move data — it helps you understand it, on a schedule, under your privacy controls.</p>
+      <p>DataYojak doesn't just move data — it helps you understand it, with AI that runs on a schedule and respects your privacy controls.</p>
     </div>
-    <div class="cards">
-      <div class="feat-card">
-        <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3a4 4 0 0 1 4 4 4 4 0 0 1 0 8 4 4 0 0 1-8 0 4 4 0 0 1 0-8 4 4 0 0 1 4-4z"/></svg></div>
-        <h3>Scheduled insights</h3>
+    <div class="grid cols-3">
+      <div class="card">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a4 4 0 0 1 4 4 4 4 0 0 1 0 8 4 4 0 0 1-8 0 4 4 0 0 1 0-8 4 4 0 0 1 4-4z"/></svg></div>
+        <h3>Scheduled AI insights</h3>
         <p>Automated summaries of what changed in your data — trends, spikes and anomalies — delivered on your schedule.</p>
       </div>
-      <div class="feat-card">
-        <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 17l6-6 4 4 6-8"/></svg></div>
+      <div class="card">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17l6-6 4 4 6-8"/></svg></div>
         <h3>Anomaly &amp; drift detection</h3>
         <p>Surface unexpected changes and data drift between systems before they turn into reporting errors.</p>
       </div>
-      <div class="feat-card">
-        <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 4v16M4 9h5"/></svg></div>
+      <div class="card">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 4v16M4 9h5"/></svg></div>
         <h3>Private by design</h3>
-        <p>Granular controls decide exactly what data AI can and can't see — including fully self-hosted operation.</p>
+        <p>Granular AI privacy controls let you decide exactly what data AI can and can't see — including fully self-hosted options.</p>
       </div>
     </div>
   </div>
 </section>
 
 <style>
-  .uc{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-  .uc-card{display:flex;gap:18px;padding:26px;border:1px solid var(--line);border-radius:12px;background:#fff}
-  .uc-card .t{flex:none;width:38px;height:38px;border-radius:9px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.9rem}
-  .uc-card h3{font-size:1.1rem;margin-bottom:6px}
-  .uc-card p{color:var(--text-2);font-size:.95rem}
-  @media(max-width:820px){.uc{grid-template-columns:1fr}}
+  .feat{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .frow{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+  .frow .tick{flex:none;width:24px;height:24px;border-radius:7px;background:#e7fff3;color:var(--ok);display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .frow h4{font-size:1rem;margin-bottom:3px}
+  .frow p{font-size:.9rem;color:var(--body)}
+  @media(max-width:860px){.feat{grid-template-columns:1fr}}
 </style>
-<section class="band" id="usecases">
-  <div class="shell">
-    <div class="intro">
-      <div class="kicker">datayojak <span class="slash">/</span> use cases</div>
-      <h2>Built for the teams who live in both systems</h2>
-      <p>Wherever Salesforce data needs to be analyzed, reported on or migrated, DataYojak is the layer in between.</p>
+<section class="section alt" id="capabilities">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Beyond legacy replication</span>
+      <h2>Everything a modern data team needs — not just row copies</h2>
+      <p>Older Salesforce-to-SQL tools like DBAmp replicate data and little else. DataYojak keeps that compatibility and adds the capabilities teams have been missing.</p>
     </div>
-    <div class="uc">
-      <div class="uc-card"><div class="t">BI</div><div><h3>Analytics on Salesforce data</h3><p>Give analysts a fast, query-ready copy of Salesforce in SQL Server for Power BI, Tableau and warehouse pipelines — without hammering the API.</p></div></div>
-      <div class="uc-card"><div class="t">↹</div><div><h3>Zero-drama migration</h3><p>Moving off a legacy connector? Run DataYojak in shadow mode, prove parity, and cut over on your own timeline — existing stored procedures keep working.</p></div></div>
-      <div class="uc-card"><div class="t">Ops</div><div><h3>Operational reporting &amp; RevOps</h3><p>Write enriched data back to Salesforce and keep operational dashboards current with two-way sync and incremental refresh.</p></div></div>
-      <div class="uc-card"><div class="t">✓</div><div><h3>Compliance &amp; residency</h3><p>Keep every byte inside your own environment with self-hosted deployment, audit logging and controlled AI access.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<style>
-  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-  .frow{display:flex;gap:13px;padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:#fff}
-  .frow .tick{flex:none;width:22px;height:22px;border-radius:6px;background:var(--green-soft);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:.8rem;margin-top:1px}
-  .frow h4{font-size:.98rem;margin:0 0 2px;font-family:var(--disp);font-weight:500;letter-spacing:-.01em;color:var(--ink)}
-  .frow p{font-size:.88rem;color:var(--text-2)}
-  .frow code{font-family:var(--mono);font-size:.82em;background:var(--paper-2);padding:1px 5px;border-radius:4px}
-  @media(max-width:820px){.grid2{grid-template-columns:1fr}}
-</style>
-<section class="band" style="background:var(--paper-2)">
-  <div class="shell">
-    <div class="intro">
-      <div class="kicker">datayojak <span class="slash">/</span> capabilities</div>
-      <h2>Everything legacy replication left out</h2>
-      <p>Older Salesforce-to-SQL tools replicate data and little else. DataYojak keeps that compatibility and adds what teams have been missing.</p>
-    </div>
-    <div class="grid2">
-      <div class="frow"><span class="tick">✓</span><div><h4>Shadow-mode reconciliation</h4><p>Run alongside your current pipeline and compare results before you cut over.</p></div></div>
-      <div class="frow"><span class="tick">✓</span><div><h4>Migration assessment</h4><p>Scan your current setup and get a readiness report before moving an object.</p></div></div>
-      <div class="frow"><span class="tick">✓</span><div><h4>Resilient recovery</h4><p>Automatic retries with backoff and a dead-letter queue recover transient failures on their own.</p></div></div>
-      <div class="frow"><span class="tick">✓</span><div><h4>API budget surfacing</h4><p>Know your Salesforce API headroom at all times, in the console and the API.</p></div></div>
-      <div class="frow"><span class="tick">✓</span><div><h4>Secure SQL CLR bridge</h4><p>Runs in-process with no <code>xp_cmdshell</code> — a materially smaller attack surface.</p></div></div>
-      <div class="frow"><span class="tick">✓</span><div><h4>Stored-procedure compatibility</h4><p>A legacy-compatible procedure surface means much of your existing T-SQL keeps running.</p></div></div>
+    <div class="feat">
+      <div class="frow"><span class="tick">✓</span><div><h4>Shadow-mode reconciliation</h4><p>Run DataYojak alongside your existing pipeline and compare results before you cut over.</p></div></div>
+      <div class="frow"><span class="tick">✓</span><div><h4>Migration assessment tool</h4><p>Scan your current setup and get a readiness report before you move a single object.</p></div></div>
+      <div class="frow"><span class="tick">✓</span><div><h4>Resilient error recovery</h4><p>Automatic retries with backoff and a dead-letter queue mean transient failures recover on their own.</p></div></div>
+      <div class="frow"><span class="tick">✓</span><div><h4>API budget surfacing</h4><p>Know your Salesforce API headroom at all times, with usage levels exposed in the console and API.</p></div></div>
+      <div class="frow"><span class="tick">✓</span><div><h4>Secure SQL CLR bridge</h4><p>Runs in-process with no <code>xp_cmdshell</code> — a materially more secure footprint on your SQL Server.</p></div></div>
+      <div class="frow"><span class="tick">✓</span><div><h4>Stored-procedure compatibility</h4><p>Supports a DBAmp-compatible procedure surface, so much of your existing T-SQL keeps working.</p></div></div>
       <div class="frow"><span class="tick">✓</span><div><h4>Bulk API 2.0 + PK chunking</h4><p>High-throughput loads for large objects, tuned for scale out of the box.</p></div></div>
-      <div class="frow"><span class="tick">✓</span><div><h4>Config backup &amp; restore</h4><p>Export and restore configuration safely — no secrets in plain text.</p></div></div>
+      <div class="frow"><span class="tick">✓</span><div><h4>Config backup &amp; restore</h4><p>Export and restore your configuration safely — no secrets in plain text.</p></div></div>
+      <div class="frow"><span class="tick">✓</span><div><h4>Self-hosted deployment</h4><p>Keep every byte inside your own environment for data-residency and compliance needs.</p></div></div>
+      <div class="frow"><span class="tick">✓</span><div><h4>Scheduled AI summaries</h4><p>Insight on your data, generated automatically and delivered where your team works.</p></div></div>
     </div>
   </div>
 </section>
 
 <style>
-  .cmp-wrap{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
-  table.cmp{width:100%;border-collapse:collapse;font-size:.96rem}
-  table.cmp th,table.cmp td{padding:15px 20px;text-align:left;border-bottom:1px solid var(--line)}
-  table.cmp thead th{background:var(--paper-2);font-family:var(--disp);font-weight:500;color:var(--ink);font-size:.92rem}
-  table.cmp thead th.us{background:var(--ink);color:#fff}
-  table.cmp td.f{color:var(--ink);font-weight:500}
-  table.cmp td.us{background:#f2f5ff;color:var(--cobalt-ink);font-weight:500}
-  table.cmp .mut{color:var(--text-2)}
-  table.cmp .yes{color:var(--green);font-weight:600}
-  table.cmp tr:last-child td{border-bottom:0}
-  @media(max-width:720px){table.cmp th,table.cmp td{padding:12px 13px;font-size:.84rem}}
+  .cmp{overflow:hidden;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);background:#fff}
+  table.compare{width:100%;border-collapse:collapse;font-size:.97rem}
+  table.compare th,table.compare td{padding:16px 20px;text-align:left;border-bottom:1px solid var(--line)}
+  table.compare thead th{background:var(--bg-soft);color:var(--ink);font-weight:700}
+  table.compare thead th.us{background:#0e1a38;color:#fff}
+  table.compare td.feature{color:var(--ink);font-weight:600}
+  table.compare td.us{background:#f3f7ff;font-weight:600;color:var(--brand-ink)}
+  table.compare .x{color:var(--muted)}
+  table.compare .y{color:var(--ok);font-weight:700}
+  table.compare tr:last-child td{border-bottom:0}
+  @media(max-width:860px){table.compare th,table.compare td{padding:12px}table.compare{font-size:.86rem}}
 </style>
-<section class="band" id="compare">
-  <div class="shell">
-    <div class="intro">
-      <div class="kicker">datayojak <span class="slash">/</span> vs. legacy tools</div>
-      <h2>How DataYojak compares to DBAmp</h2>
-      <p>A factual look at DataYojak next to traditional Salesforce-to-SQL replication tools.</p>
+<section class="section" id="compare">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Why DataYojak</span>
+      <h2>Legacy replication vs. a modern data platform</h2>
+      <p>A factual look at how DataYojak compares to traditional Salesforce-to-SQL tools such as DBAmp.</p>
     </div>
-    <div class="cmp-wrap">
-      <table class="cmp">
-        <thead><tr><th>Capability</th><th>Legacy tools (DBAmp)</th><th class="us">DataYojak</th></tr></thead>
+    <div class="cmp">
+      <table class="compare">
+        <thead><tr><th>Capability</th><th>Legacy tools (e.g. DBAmp)</th><th class="us">DataYojak</th></tr></thead>
         <tbody>
-          <tr><td class="f">Two-way Salesforce ⇄ SQL Server</td><td class="yes">Yes</td><td class="us">Yes</td></tr>
-          <tr><td class="f">Incremental refresh + delete tracking</td><td class="mut">Partial</td><td class="us yes">Yes</td></tr>
-          <tr><td class="f">Reconciliation &amp; parity reports</td><td class="mut">—</td><td class="us yes">Yes</td></tr>
-          <tr><td class="f">Live API-budget monitoring</td><td class="mut">—</td><td class="us yes">Yes</td></tr>
-          <tr><td class="f">Dead-letter queue &amp; auto-retry</td><td class="mut">—</td><td class="us yes">Yes</td></tr>
-          <tr><td class="f">Migration assessment &amp; shadow mode</td><td class="mut">—</td><td class="us yes">Yes</td></tr>
-          <tr><td class="f">In-process CLR (no xp_cmdshell)</td><td class="mut">Uses xp_cmdshell</td><td class="us yes">Yes</td></tr>
-          <tr><td class="f">Scheduled AI insights</td><td class="mut">—</td><td class="us yes">Yes</td></tr>
-          <tr><td class="f">Self-hosted with AI privacy controls</td><td class="mut">—</td><td class="us yes">Yes</td></tr>
-          <tr><td class="f">Compatible procedure surface</td><td class="mut">n/a</td><td class="us yes">Yes — eases migration</td></tr>
+          <tr><td class="feature">Bidirectional Salesforce ⇄ SQL Server</td><td class="y">Yes</td><td class="us">Yes</td></tr>
+          <tr><td class="feature">Incremental refresh with delete tracking</td><td>Partial</td><td class="us y">Yes</td></tr>
+          <tr><td class="feature">Reconciliation &amp; parity reports</td><td class="x">—</td><td class="us y">Yes</td></tr>
+          <tr><td class="feature">Live API-budget monitoring</td><td class="x">—</td><td class="us y">Yes</td></tr>
+          <tr><td class="feature">Dead-letter queue &amp; auto-retry</td><td class="x">—</td><td class="us y">Yes</td></tr>
+          <tr><td class="feature">Migration assessment &amp; shadow mode</td><td class="x">—</td><td class="us y">Yes</td></tr>
+          <tr><td class="feature">Secure in-process CLR (no xp_cmdshell)</td><td class="x">Relies on xp_cmdshell</td><td class="us y">Yes</td></tr>
+          <tr><td class="feature">Scheduled AI insights</td><td class="x">—</td><td class="us y">Yes</td></tr>
+          <tr><td class="feature">Self-hosted with AI privacy controls</td><td class="x">—</td><td class="us y">Yes</td></tr>
+          <tr><td class="feature">DBAmp-compatible procedure surface</td><td>n/a</td><td class="us y">Yes — eases migration</td></tr>
         </tbody>
       </table>
     </div>
@@ -428,24 +340,22 @@
 </section>
 
 <style>
-  .sec2{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
-  .sec2 ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:13px}
-  .sec2 li{display:flex;gap:11px;font-size:.98rem;color:var(--text-2)}
-  .sec2 li .k{flex:none;color:var(--green);margin-top:2px}
-  .sec2 li b{color:var(--ink);font-weight:550}
-  .codepanel{background:var(--ink);border:1px solid #232c3a;border-radius:13px;overflow:hidden}
-  .codepanel .cbar{padding:11px 15px;border-bottom:1px solid var(--ink-line);font-family:var(--mono);font-size:.74rem;color:var(--text-inv-2);background:#10151e}
-  .codepanel pre{margin:0;padding:20px;font-family:var(--mono);font-size:.8rem;line-height:1.9;color:#cdd6e6;overflow-x:auto}
-  .codepanel .c{color:#5f7399}
-  .codepanel .k2{color:#7fa0ff}
-  @media(max-width:820px){.sec2{grid-template-columns:1fr;gap:28px}}
+  .sec-split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .sec-split ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px}
+  .sec-split li{display:flex;gap:12px;font-size:1rem;color:var(--body)}
+  .sec-split li .k{flex:none;width:22px;height:22px;border-radius:6px;background:#eef3ff;color:var(--brand);display:flex;align-items:center;justify-content:center;font-size:.8rem;margin-top:2px}
+  .panel{background:linear-gradient(180deg,#0e1a38,#0a1226);color:#fff;border-radius:18px;padding:34px;box-shadow:var(--shadow)}
+  .panel h3{color:#fff;font-size:1.3rem}
+  .panel .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#0b1430;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:14px 16px;color:#aee6ef;font-size:.84rem;margin-top:16px;overflow:auto}
+  .panel .mono .c{color:#6b7fab}
+  @media(max-width:860px){.sec-split{grid-template-columns:1fr;gap:28px}}
 </style>
-<section class="band" id="security" style="background:var(--paper-2)">
-  <div class="shell sec2">
+<section class="section alt" id="security">
+  <div class="wrap sec-split">
     <div>
-      <div class="kicker">datayojak <span class="slash">/</span> security &amp; migration</div>
-      <h2 style="font-size:clamp(1.6rem,2.6vw,2.1rem)">Enterprise-grade, on your terms</h2>
-      <p style="margin-top:14px;color:var(--text-2)">Built for environments where data governance matters. Deploy in your own cloud or fully air-gapped, and keep control of every credential.</p>
+      <span class="eyebrow">Security &amp; deployment</span>
+      <h2 style="font-size:2rem;margin-top:12px">Enterprise-grade, on your terms</h2>
+      <p style="margin-top:14px">DataYojak is built for environments where data governance matters. Deploy it in your own cloud or fully air-gapped, and keep control of every credential and every byte.</p>
       <ul>
         <li><span class="k">✓</span><div><b>Self-hosted option</b> — your data never leaves your infrastructure.</div></li>
         <li><span class="k">✓</span><div><b>No xp_cmdshell</b> — secure in-process SQL CLR execution.</div></li>
@@ -454,211 +364,120 @@
         <li><span class="k">✓</span><div><b>Granular AI privacy controls</b> — you decide what AI can see.</div></li>
       </ul>
     </div>
-    <div class="codepanel">
-      <div class="cbar">migrate.sql · compatible procedure surface</div>
-<pre><span class="c">-- Mirror a Salesforce object into SQL Server</span>
-EXEC <span class="k2">SF_Replicate</span> 'SALESFORCE', 'Account';
-
-<span class="c">-- Keep it current, incrementally</span>
-EXEC <span class="k2">SF_Refresh</span>   'SALESFORCE', 'Account';
-
-<span class="c">-- Prove parity between the two systems</span>
-EXEC <span class="k2">SF_ColCompare</span> 'SALESFORCE', 'Account';</pre>
-    </div>
-  </div>
-</section>
-
-<style>
-  .price{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .tier{display:flex;flex-direction:column;padding:28px;border:1px solid var(--line);border-radius:14px;background:#fff}
-  .tier.feature{border-color:var(--cobalt);box-shadow:0 0 0 1px var(--cobalt)}
-  .tier .nm{font-family:var(--disp);font-weight:600;font-size:1.2rem;color:var(--ink)}
-  .tier .for{color:var(--text-2);font-size:.92rem;margin-top:5px;min-height:40px}
-  .tier .tag{font-family:var(--mono);font-size:.72rem;color:var(--cobalt);margin-top:16px}
-  .tier ul{list-style:none;padding:0;margin:16px 0 24px;display:grid;gap:9px;flex:1}
-  .tier li{display:flex;gap:9px;font-size:.92rem;color:var(--text)}
-  .tier li .k{color:var(--green);flex:none}
-  .tier .btn{width:100%;justify-content:center}
-  @media(max-width:820px){.price{grid-template-columns:1fr}}
-</style>
-<section class="band" id="pricing">
-  <div class="shell">
-    <div class="intro">
-      <div class="kicker">datayojak <span class="slash">/</span> pricing</div>
-      <h2>Pricing that fits how you run</h2>
-      <p>Priced by the data and control you need, not by seats. Talk to us for a quote matched to your environment.</p>
-    </div>
-    <div class="price">
-      <div class="tier">
-        <div class="nm">Team</div>
-        <div class="for">For a single team getting Salesforce data into SQL Server.</div>
-        <div class="tag">// core sync</div>
-        <ul>
-          <li><span class="k">✓</span>Two-way sync, incremental refresh</li>
-          <li><span class="k">✓</span>Sync dashboards &amp; audit log</li>
-          <li><span class="k">✓</span>Email support</li>
-        </ul>
-        <a class="btn btn-outline" href="mailto:arjun@datayojak.com?subject=DataYojak%20Team%20plan">Talk to sales</a>
-      </div>
-      <div class="tier feature">
-        <div class="nm">Business</div>
-        <div class="for">For data teams who need reconciliation, resilience and scale.</div>
-        <div class="tag">// most popular</div>
-        <ul>
-          <li><span class="k">✓</span>Everything in Team</li>
-          <li><span class="k">✓</span>Reconciliation &amp; parity reports</li>
-          <li><span class="k">✓</span>Dead-letter replay &amp; API budgets</li>
-          <li><span class="k">✓</span>Scheduled AI insights</li>
-        </ul>
-        <a class="btn btn-primary" href="mailto:arjun@datayojak.com?subject=DataYojak%20Business%20plan">Book a demo</a>
-      </div>
-      <div class="tier">
-        <div class="nm">Enterprise</div>
-        <div class="for">For regulated environments and large-scale, self-hosted deployments.</div>
-        <div class="tag">// governance</div>
-        <ul>
-          <li><span class="k">✓</span>Everything in Business</li>
-          <li><span class="k">✓</span>Self-hosted &amp; AI privacy controls</li>
-          <li><span class="k">✓</span>Migration assessment &amp; onboarding</li>
-          <li><span class="k">✓</span>Priority SLA</li>
-        </ul>
-        <a class="btn btn-outline" href="mailto:arjun@datayojak.com?subject=DataYojak%20Enterprise">Contact us</a>
+    <div class="panel">
+      <h3>Drop-in migration</h3>
+      <p style="color:#aab8d4;margin-top:10px">Already running a legacy Salesforce-to-SQL tool? DataYojak's compatible procedure surface means much of your existing T-SQL keeps working — migrate on your timeline, not all at once.</p>
+      <div class="mono">
+<span class="c">-- Replicate a Salesforce object into SQL Server</span><br>
+EXEC SF_Replicate 'SALESFORCE', 'Account';<br>
+<span class="c">-- Keep it current, incrementally</span><br>
+EXEC SF_Refresh 'SALESFORCE', 'Account';<br>
+<span class="c">-- Prove parity between systems</span><br>
+EXEC SF_ColCompare 'SALESFORCE', 'Account';
       </div>
     </div>
   </div>
 </section>
 
 <style>
-  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .q{padding:24px;border:1px solid var(--line);border-radius:12px;background:#fff}
-  .q p{color:var(--ink);font-size:.98rem}
-  .q .who{margin-top:18px;display:flex;align-items:center;gap:11px}
-  .q .av{width:36px;height:36px;border-radius:50%;background:var(--paper-2);border:1px solid var(--line)}
-  .q .who b{display:block;font-family:var(--disp);font-size:.9rem;font-weight:500;color:var(--ink)}
-  .q .who span{color:var(--text-2);font-size:.8rem}
-  .note{margin-top:16px;font-family:var(--mono);font-size:.74rem;color:var(--text-2)}
-  @media(max-width:820px){.quotes{grid-template-columns:1fr}}
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .q{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+  .q p{font-size:1rem;color:var(--ink);font-weight:500}
+  .q .who{margin-top:18px;display:flex;align-items:center;gap:12px}
+  .q .av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#dfe8ff,#d7f6fb)}
+  .q .who b{display:block;color:var(--ink);font-size:.92rem}
+  .q .who span{color:var(--muted);font-size:.82rem}
+  .ph{margin-top:16px;text-align:center;color:var(--muted);font-size:.82rem}
+  @media(max-width:860px){.quotes{grid-template-columns:1fr}}
 </style>
-<section class="band" id="customers" style="background:var(--paper-2)">
-  <div class="shell">
-    <div class="intro">
-      <div class="kicker">datayojak <span class="slash">/</span> customers</div>
+<section class="section" id="customers">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Customer stories</span>
       <h2>Trusted by teams who depend on their Salesforce data</h2>
-      <p>Drop in real quotes and logos from your design partners and early customers as you land them.</p>
+      <p>Replace the placeholders below with real quotes and logos from your design partners and early customers as you land them.</p>
     </div>
     <div class="quotes">
-      <div class="q"><p>“[Add a real customer quote — e.g. how DataYojak cut reporting lag or made migration painless.]”</p><div class="who"><span class="av"></span><div><b>Name, Title</b><span>Company</span></div></div></div>
-      <div class="q"><p>“[Add a real customer quote — reliability, visibility, or time saved works well.]”</p><div class="who"><span class="av"></span><div><b>Name, Title</b><span>Company</span></div></div></div>
-      <div class="q"><p>“[Add a real customer quote — a concrete number lands best.]”</p><div class="who"><span class="av"></span><div><b>Name, Title</b><span>Company</span></div></div></div>
+      <div class="q"><p>“[Add a real customer quote here — e.g. how DataYojak cut their reporting lag or made migration painless.]”</p><div class="who"><span class="av"></span><div><b>Name, Title</b><span>Company</span></div></div></div>
+      <div class="q"><p>“[Add a real customer quote here — focus on reliability, visibility, or time saved.]”</p><div class="who"><span class="av"></span><div><b>Name, Title</b><span>Company</span></div></div></div>
+      <div class="q"><p>“[Add a real customer quote here — a concrete result works best, e.g. a number.]”</p><div class="who"><span class="av"></span><div><b>Name, Title</b><span>Company</span></div></div></div>
     </div>
-    <p class="note">// placeholder quotes — replace with real testimonials before sharing publicly</p>
+    <p class="ph">Placeholder testimonials — swap in real quotes before publishing publicly.</p>
   </div>
 </section>
 
 <style>
-  .faq{max-width:780px}
-  details{border-bottom:1px solid var(--line);padding:6px 0}
-  details summary{cursor:pointer;font-family:var(--disp);font-weight:500;font-size:1.04rem;color:var(--ink);padding:16px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px}
+  .faq{max-width:820px;margin:0 auto}
+  details{border:1px solid var(--line);border-radius:12px;padding:4px 20px;margin-bottom:12px;background:#fff}
+  details summary{cursor:pointer;font-weight:600;color:var(--ink);padding:16px 0;list-style:none;display:flex;justify-content:space-between;align-items:center}
   details summary::-webkit-details-marker{display:none}
-  details summary::after{content:"+";color:var(--cobalt);font-size:1.3rem;font-family:var(--sans)}
+  details summary::after{content:"+";color:var(--brand);font-size:1.3rem;font-weight:400}
   details[open] summary::after{content:"–"}
-  details .a{padding:0 0 18px;color:var(--text-2);font-size:.98rem}
-  details code{font-family:var(--mono);font-size:.85em;background:var(--paper-2);padding:1px 5px;border-radius:4px}
+  details p{padding:0 0 18px;color:var(--body);font-size:.97rem}
 </style>
-<section class="band" id="faq">
-  <div class="shell">
-    <div class="intro">
-      <div class="kicker">datayojak <span class="slash">/</span> faq</div>
-      <h2>Questions, answered</h2>
-    </div>
+<section class="section alt" id="faq">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">FAQ</span><h2>Common questions</h2></div>
     <div class="faq">
-      <details open><summary>Which Salesforce editions and objects are supported?</summary><p class="a">Standard and custom objects via the Salesforce APIs, including Bulk API 2.0 for large volumes. Authentication uses JWT OAuth 2.0.</p></details>
-      <details><summary>Can I migrate from an existing tool like DBAmp?</summary><p class="a">Yes. DataYojak offers a compatible stored-procedure surface plus migration assessment and shadow mode, so you validate parity and move over on your timeline — not in a risky big-bang cutover.</p></details>
-      <details><summary>Can we run it fully inside our own environment?</summary><p class="a">Yes. A self-hosted deployment keeps your Salesforce and SQL Server data inside your infrastructure, with granular controls over what any AI features can access.</p></details>
-      <details><summary>How do we know the data actually matches?</summary><p class="a">Built-in reconciliation produces field-level parity reports, and a dead-letter queue captures any rows that fail so nothing is silently dropped.</p></details>
-      <details><summary>Does it require xp_cmdshell?</summary><p class="a">No. DataYojak uses a secure in-process SQL CLR bridge, avoiding the exposure of <code>xp_cmdshell</code>.</p></details>
+      <details open><summary>Which Salesforce editions and objects are supported?</summary><p>DataYojak works with standard and custom objects via the Salesforce APIs, including Bulk API 2.0 for large volumes. Authentication uses JWT OAuth 2.0.</p></details>
+      <details><summary>Can I migrate from an existing tool like DBAmp?</summary><p>Yes. DataYojak provides a DBAmp-compatible stored-procedure surface plus a migration assessment and shadow mode, so you can validate parity and move over on your own timeline rather than in a risky big-bang cutover.</p></details>
+      <details><summary>Can we run it fully inside our own environment?</summary><p>Yes. DataYojak offers a self-hosted deployment so your Salesforce and SQL Server data never leaves your infrastructure, with granular controls over what any AI features can access.</p></details>
+      <details><summary>How do we know the data actually matches?</summary><p>Built-in reconciliation produces field-level parity reports, and a dead-letter queue captures any rows that fail so nothing is silently dropped.</p></details>
+      <details><summary>Does it require xp_cmdshell?</summary><p>No. DataYojak uses a secure in-process SQL CLR bridge, avoiding the security exposure of <code>xp_cmdshell</code>.</p></details>
     </div>
   </div>
 </section>
 
 <style>
-  .cta{background:var(--ink);color:#fff;text-align:center;padding:82px 0;position:relative;overflow:hidden}
-  .cta::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 50% -30%,rgba(35,83,255,.22),transparent 70%);pointer-events:none}
-  .cta h2{color:#fff;font-size:clamp(1.8rem,3vw,2.4rem);position:relative}
-  .cta p{color:var(--text-inv-2);font-size:1.08rem;margin:14px auto 0;max-width:44ch;position:relative}
-  .cta .acts{display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap;position:relative}
-  .cta .mail{margin-top:16px;font-family:var(--mono);font-size:.8rem;color:var(--text-inv-2);position:relative}
-  .cta .mail a{color:#9fb6ff}
+  .cta{background:radial-gradient(900px 400px at 80% -20%,#1a2f6b,transparent 60%),linear-gradient(180deg,#0e1a38,#0a1226);color:#fff;text-align:center;padding:84px 0}
+  .cta h2{color:#fff;font-size:2.2rem}
+  .cta p{color:#c3cde0;font-size:1.1rem;margin:14px auto 0;max-width:46ch}
+  .cta .row{display:flex;gap:14px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+  .cta .mail{margin-top:16px;color:#93a1be;font-size:.92rem}
+  .cta .mail a{color:#bcd3ff}
 </style>
 <section class="cta">
-  <div class="shell">
+  <div class="wrap">
     <h2>Bring order to your Salesforce data</h2>
-    <p>See DataYojak mirror, measure and reconcile Salesforce and SQL Server in a live walkthrough.</p>
-    <div class="acts">
-      <a class="btn btn-oninv" href="mailto:arjun@datayojak.com?subject=DataYojak%20demo%20request">Book a demo</a>
-      <a class="btn btn-ghostinv" href="#how">See how it works</a>
+    <p>See DataYojak move, measure and reconcile your Salesforce and SQL Server data in a live walkthrough.</p>
+    <div class="row">
+      <a class="btn btn-light" href="mailto:arjun@datayojak.com?subject=DataYojak%20demo%20request">Book a demo</a>
+      <a class="btn btn-ghost" href="#capabilities">Explore capabilities</a>
     </div>
-    <p class="mail">Prefer email? Write to <a href="mailto:arjun@datayojak.com">arjun@datayojak.com</a></p>
+    <p class="mail">Prefer email? Write to <a href="mailto:arjun@datayojak.com">arjun@datayojak.com</a> and we'll set up a time.</p>
   </div>
 </section>
 
 <style>
-  footer.ft{background:#090d14;color:var(--text-inv-2);padding:56px 0 34px;font-size:.9rem}
-  .ft-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px;padding-bottom:34px;border-bottom:1px solid var(--ink-line)}
-  .ft .wm{display:flex;align-items:center;gap:.5rem;font-family:var(--disp);font-weight:600;font-size:1.1rem;color:#fff;margin-bottom:12px}
-  .ft .blurb{max-width:30ch;font-size:.9rem}
-  .ft h5{font-family:var(--mono);font-weight:400;font-size:.74rem;color:var(--text-inv-2);margin:0 0 14px;letter-spacing:.02em}
-  .ft ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
-  .ft ul a{color:#c3cbda;font-size:.9rem}
-  .ft ul a:hover{color:#fff}
-  .ft-bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:22px;font-size:.8rem;color:var(--text-inv-2)}
-  @media(max-width:820px){.ft-top{grid-template-columns:1fr 1fr}}
+  footer.ft{background:#070d1c;color:#8ea2c6;padding:46px 0 36px;font-size:.9rem}
+  .ft-in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+  .ft .brand{color:#fff}
+  .ft a{color:#9fb2d4}
+  .ft-links{display:flex;gap:22px;flex-wrap:wrap}
+  .ft-bottom{border-top:1px solid rgba(255,255,255,.08);margin-top:26px;padding-top:20px;color:#6b7fab;font-size:.82rem}
 </style>
 <footer class="ft">
-  <div class="shell">
-    <div class="ft-top">
-      <div>
-        <div class="wm"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#2353ff"/><circle cx="11" cy="11" r="3" fill="#fff"/><circle cx="21" cy="21" r="3" fill="#81f5c6"/><path d="M11 11C19 11 13 21 21 21" stroke="#fff" stroke-width="1.7" fill="none"/></svg>DataYojak</div>
-        <p class="blurb">Two-way data integration between Salesforce and SQL Server — measured, reconciled and trusted.</p>
-      </div>
-      <div>
-        <h5>product</h5>
-        <ul>
-          <li><a href="#platform">Platform</a></li>
-          <li><a href="#measure">Measure &amp; track</a></li>
-          <li><a href="#compare">vs. DBAmp</a></li>
-          <li><a href="#pricing">Pricing</a></li>
-        </ul>
-      </div>
-      <div>
-        <h5>solutions</h5>
-        <ul>
-          <li><a href="#usecases">Analytics &amp; BI</a></li>
-          <li><a href="#usecases">Migration</a></li>
-          <li><a href="#usecases">RevOps</a></li>
-          <li><a href="#security">Compliance</a></li>
-        </ul>
-      </div>
-      <div>
-        <h5>company</h5>
-        <ul>
-          <li><a href="mailto:arjun@datayojak.com">Contact</a></li>
-          <li><a href="mailto:arjun@datayojak.com?subject=DataYojak%20demo%20request">Book a demo</a></li>
-          <li><a href="#faq">FAQ</a></li>
-        </ul>
+  <div class="wrap">
+    <div class="ft-in">
+      <a class="brand" href="#top" style="font-weight:800;font-size:1.1rem">DataYojak</a>
+      <div class="ft-links">
+        <a href="#platform">Platform</a>
+        <a href="#measure">Measure &amp; Track</a>
+        <a href="#compare">Why DataYojak</a>
+        <a href="#security">Security</a>
+        <a href="mailto:arjun@datayojak.com">Contact</a>
       </div>
     </div>
-    <div class="ft-bot">
-      <span>© 2026 DataYojak. All rights reserved.</span>
-      <span>Salesforce and SQL Server are trademarks of their respective owners. DataYojak is independent and not affiliated with or endorsed by them.</span>
-    </div>
+    <div class="ft-bottom">© 2026 DataYojak. Salesforce and SQL Server are trademarks of their respective owners. DataYojak is an independent product and is not affiliated with or endorsed by them.</div>
   </div>
 </footer>
 
 <script>
-  var b=document.getElementById('burger'),m=document.getElementById('navmid');
-  if(b)b.addEventListener('click',function(){m.classList.toggle('show')});
-  if(m)m.addEventListener('click',function(e){if(e.target.tagName==='A')m.classList.remove('show')});
+  // mobile nav
+  var t=document.getElementById('navtoggle'),n=document.getElementById('navlinks');
+  if(t)t.addEventListener('click',function(){n.classList.toggle('open');});
+  if(n)n.addEventListener('click',function(e){if(e.target.tagName==='A')n.classList.remove('open');});
 </script>
+
 </body>
 </html>
