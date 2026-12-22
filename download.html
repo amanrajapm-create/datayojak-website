@@ -240,7 +240,7 @@
 </footer>
 
 <script>
-  var LEAD_ENDPOINT = "https://formsubmit.co/ajax/arjun@datayojak.com";
+  var LEAD_ENDPOINT = "https://api.web3forms.com/submit";
   var overlay=document.getElementById('overlay');
   var platLabel=document.getElementById('platLabel');
   var formView=document.getElementById('formView');
@@ -290,7 +290,7 @@
       platform:current.platform,
       downloaded_at:new Date().toISOString(),
       page:location.href,
-      _subject:'New DataYojak download — '+current.platform+' — '+company
+      access_key:"3d86febb-a1ae-4798-a5f8-3304fb579cf2", subject:'New DataYojak download — '+current.platform+' — '+company
     };
 
     fetch(LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)})
