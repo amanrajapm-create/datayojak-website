@@ -241,6 +241,7 @@
 
 <script>
   var LEAD_ENDPOINT = "https://api.web3forms.com/submit";
+  var ISSUER_ENDPOINT = "https://datayojak-issuer.vercel.app/api/issue"; // mints + emails the access key
   var overlay=document.getElementById('overlay');
   var platLabel=document.getElementById('platLabel');
   var formView=document.getElementById('formView');
@@ -283,6 +284,11 @@
     formErr.style.display='none';
     submitBtn.disabled=true; submitBtn.textContent='Preparing…';
 
+    // Email the signed access key to the downloader (only for a real build download).
+    if(current.url){
+      fetch(ISSUER_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,name:name})}).catch(function(){});
+    }
+
     var payload={
       name:name, email:email, company:company,
       role:document.getElementById('role').value.trim(),
@@ -301,7 +307,7 @@
         if(current.url){
           dlLink.href=current.url;
           successTitle.textContent='Your download is starting';
-          successMsg.textContent='If it doesn\u2019t begin automatically, use the button below.';
+          successMsg.textContent='We\u2019ve emailed your access key to '+email+'. If the download doesn\u2019t begin automatically, use the button below.';
           var a=document.createElement('a'); a.href=current.url; a.download=''; document.body.appendChild(a); a.click(); a.remove();
         }else{
           dlLink.style.display='none';
