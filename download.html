@@ -199,7 +199,7 @@
       </div>
       <form id="leadForm" novalidate>
         <div class="fld"><label for="name">Full name *</label><input id="name" name="name" type="text" autocomplete="name" required></div>
-        <div class="fld"><label for="email">Work email *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        <div class="fld"><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
         <div class="fld"><label for="company">Company *</label><input id="company" name="company" type="text" autocomplete="organization" required></div>
         <div class="fld"><label for="role">Role</label><input id="role" name="role" type="text" autocomplete="organization-title"></div>
         <div class="fld"><label for="size">Company size</label>
@@ -208,8 +208,7 @@
             <option>1–10</option><option>11–50</option><option>51–200</option><option>201–1000</option><option>1000+</option>
           </select>
         </div>
-        <div class="err" id="formErr">Please fill the required fields with a valid work email.</div>
-        <label class="consent"><input type="checkbox" id="consent" required> I agree to be contacted about DataYojak and accept the processing of these details.</label>
+        <div class="err" id="formErr">Please fill the required fields with a valid email.</div>
         <button class="btn btn-primary btn-block" type="submit" id="submitBtn">Get the download</button>
         <p class="fineprint">We record your name, email, company and the time of download so we know who's using DataYojak. We don't sell your data.</p>
       </form>
@@ -282,8 +281,7 @@
     var name=document.getElementById('name').value.trim();
     var email=document.getElementById('email').value.trim();
     var company=document.getElementById('company').value.trim();
-    var consent=document.getElementById('consent').checked;
-    if(!name||!company||!validEmail(email)||!consent){formErr.style.display='block';return;}
+    if(!name||!company||!validEmail(email)){formErr.style.display='block';return;}
     formErr.style.display='none';
     submitBtn.disabled=true; submitBtn.textContent='Preparing…';
 
