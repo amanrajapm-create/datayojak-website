@@ -158,7 +158,7 @@
       <div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10h3v3H3zm4 0h3v3H7zm4 0h3v3h-3zM7 6h3v3H7zm4 0h3v3h-3zm4 4h3v3h-3zM2.2 14c.6 3 3 5 7.3 5 5.6 0 9.3-2.9 10.7-7 .8.4 1.6.3 2.3-.2-.3-.6-.9-.8-1.6-.8.3-.9.1-1.9-.5-2.6-.6.6-.8 1.5-.6 2.3-.5-.3-1-.4-1.6-.4H2.2z"/></svg></div>
       <h3>Docker</h3>
       <div class="fmt">Container image · Linux, macOS &amp; Windows</div>
-      <a class="btn btn-primary btn-block" href="#docker" style="text-decoration:none;text-align:center">Run with Docker →</a>
+      <button class="btn btn-primary btn-block" type="button" data-platform="Docker">Get started →</button>
     </div>
     <div class="pf">
       <div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.1 10.2 4v7.5H3zM10.2 12.5V20L3 18.9v-6.4zM11.2 3.85 21 2.5v9H11.2zM21 12.5v9l-9.8-1.35V12.5z"/></svg></div>
@@ -180,7 +180,7 @@
     </div>
   </div>
 
-  <div id="docker" class="docker-box">
+  <div id="docker" class="docker-box" style="display:none">
     <h3>Run with Docker</h3>
     <p>Run DataYojak in a self-contained container — one command, nothing else to install. Make sure <a href="https://www.docker.com/products/docker-desktop/">Docker Desktop</a> is running, then pull and run (the <code>--platform</code> flag lets it run on Apple Silicon Macs too):</p>
     <pre><code>docker run -d --name datayojak --platform linux/amd64 \
@@ -280,7 +280,16 @@
     platLabel.textContent=platform;
     formView.style.display=''; successView.style.display='none';
     formErr.style.display='none';
-    document.getElementById('modalSub').style.display = url ? '' : 'none';
+    var sub=document.getElementById('modalSub');
+    if(platform==='Docker'){
+      document.getElementById('modalTitle').textContent='Start with DataYojak';
+      sub.style.display='';
+      sub.textContent='Tell us who you are and we\u2019ll show your install command. We\u2019ll email your access key to sign in shortly after.';
+      submitBtn.textContent='Show my install command';
+    } else {
+      sub.style.display = url ? '' : 'none';
+      submitBtn.textContent='Get the download';
+    }
     successTitle.textContent = url ? 'Your download is starting' : 'Thanks — we\u2019ll be in touch';
     overlay.classList.add('open');
     setTimeout(function(){document.getElementById('name').focus();},50);
@@ -322,7 +331,15 @@
     fetch(LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)})
       .then(function(r){return r.json().catch(function(){return{};});})
       .finally(function(){
-        // Soft gate: proceed to download regardless of relay state so the user is never blocked.
+        // Soft gate: proceed regardless of relay state so the user is never blocked.
+        if(current.platform==='Docker'){
+          var dk=document.getElementById('docker');
+          if(dk){ dk.style.display=''; }
+          closeModal();
+          if(dk){ dk.scrollIntoView({behavior:'smooth',block:'start'}); }
+          submitBtn.disabled=false; submitBtn.textContent='Get the download';
+          return;
+        }
         formView.style.display='none'; successView.style.display='';
         if(current.url){
           dlLink.href=current.url;
