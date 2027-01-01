@@ -182,13 +182,7 @@
 
   <div id="docker" class="docker-box">
     <h3>Run with Docker</h3>
-    <p><b>Easiest way — one-click launcher.</b> Make sure <a href="https://www.docker.com/products/docker-desktop/">Docker Desktop</a> is installed and running, then download, unzip, and double-click:</p>
-    <p style="display:flex;gap:12px;flex-wrap:wrap;margin:14px 0 6px">
-      <a class="btn btn-primary" href="/downloads/DataYojak-mac.zip" download style="text-decoration:none">Mac launcher</a>
-      <a class="btn btn-primary" href="/downloads/DataYojak-windows.zip" download style="text-decoration:none">Windows launcher</a>
-    </p>
-    <p style="font-size:.88rem;color:var(--muted)">The launcher starts the container and opens the console for you automatically. On first launch your Mac or Windows may ask you to confirm a file from the internet — the included “Read me first” covers that one-time step.</p>
-    <p style="margin-top:18px"><b>Prefer the command line?</b> Pull and run (the <code>--platform</code> flag lets it run on Apple Silicon Macs too):</p>
+    <p>Run DataYojak in a self-contained container — one command, nothing else to install. Make sure <a href="https://www.docker.com/products/docker-desktop/">Docker Desktop</a> is running, then pull and run (the <code>--platform</code> flag lets it run on Apple Silicon Macs too):</p>
     <pre><code>docker run -d --name datayojak --platform linux/amd64 \
   -p 127.0.0.1:8710:8710 \
   -v datayojak-data:/data \
